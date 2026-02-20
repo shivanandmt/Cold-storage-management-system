@@ -1,0 +1,64 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Edit Storage Unit - Cold Storage Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Storage Unit</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="storage_id" class="form-label">Storage ID</label>
+                            <input type="text" class="form-control" id="storage_id" name="storage_id" value="{{ unit.storage_id }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="storage_name" class="form-label">Storage Name</label>
+                            <input type="text" class="form-control" id="storage_name" name="storage_name" value="{{ unit.storage_name }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="capacity" class="form-label">Capacity (in kg)</label>
+                            <input type="number" class="form-control" id="capacity" name="capacity" value="{{ unit.capacity }}" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="temperature" class="form-label">Temperature (°C)</label>
+                            <input type="number" class="form-control" id="temperature" name="temperature" value="{{ unit.temperature }}" step="0.1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="price_per_day" class="form-label">Price per Day (₹)</label>
+                            <input type="number" class="form-control" id="price_per_day" name="price_per_day" value="{{ unit.price_per_day }}" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" value="{{ unit.location }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Storage Unit Image</label>
+                            {% if unit.image %}
+                                <div class="mb-2">
+                                    <img src="{{ unit.image.url }}" alt="{{ unit.storage_name }}" class="img-thumbnail" style="max-height: 200px;">
+                                </div>
+                            {% endif %}
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <div class="form-text">Upload a new image to replace the current one (optional)</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="is_available" name="is_available" {% if unit.is_available %}checked{% endif %}>
+                            <label class="form-check-label" for="is_available">Mark as Available</label>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Update Storage Unit</button>
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

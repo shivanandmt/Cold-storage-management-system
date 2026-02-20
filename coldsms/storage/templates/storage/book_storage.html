@@ -1,0 +1,79 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Book Storage - Cold Storage Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Book Storage Unit</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="storage_id" class="form-label">Select Storage Unit</label>
+                            <select class="form-select" id="storage_id" name="storage_id" required>
+                                <option value="">Choose a unit...</option>
+                                {% for unit in storage_units %}
+                                    <option value="{{ unit.id }}" 
+                                            data-capacity="{{ unit.get_available_capacity }}"
+                                            data-price="{{ unit.price_per_day }}">
+                                        {{ unit.storage_name }} - Available: {{ unit.get_available_capacity|floatformat:0 }}kg, 
+                                        Temperature: {{ unit.temperature }}°C, 
+                                        Price: ₹{{ unit.price_per_day }}/day
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="storage_capacity" class="form-label">Storage Capacity (kilograms)</label>
+                            <input type="number" step="0.01" class="form-control" id="storage_capacity" name="storage_capacity" required>
+                            <small class="text-muted">Maximum available capacity: <span id="max_capacity">0</span> kg</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="start_date" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="start_date" name="start_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="end_date" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="end_date" name="end_date" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Book Now</button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('start_date').min = today;
+    document.getElementById('end_date').min = today;
+
+    // Ensure end date is after start date
+    document.getElementById('start_date').addEventListener('change', function() {
+        document.getElementById('end_date').min = this.value;
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const unitSelect = document.getElementById('storage_id');
+        const maxCapacitySpan = document.getElementById('max_capacity');
+        const storageCapacityInput = document.getElementById('storage_capacity');
+
+        unitSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const capacity = selectedOption.getAttribute('data-capacity');
+            maxCapacitySpan.textContent = capacity;
+            storageCapacityInput.max = capacity;
+        });
+    });
+</script>
+{% endblock %} 

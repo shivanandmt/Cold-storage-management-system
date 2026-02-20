@@ -1,0 +1,59 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Add Storage Unit - Cold Storage Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New Storage Unit</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="storage_id" class="form-label">Storage ID</label>
+                            <input type="text" class="form-control" id="storage_id" name="storage_id" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="storage_name" class="form-label">Storage Name</label>
+                            <input type="text" class="form-control" id="storage_name" name="storage_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="capacity" class="form-label">Capacity (in kg)</label>
+                            <input type="number" class="form-control" id="capacity" name="capacity" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="temperature" class="form-label">Temperature (°C)</label>
+                            <input type="number" class="form-control" id="temperature" name="temperature" step="0.1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="price_per_day" class="form-label">Price per Day (₹)</label>
+                            <input type="number" class="form-control" id="price_per_day" name="price_per_day" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Storage Unit Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <div class="form-text">Upload an image of the storage unit (optional)</div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="is_available" name="is_available" checked>
+                            <label class="form-check-label" for="is_available">Available</label>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Add Storage Unit</button>
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

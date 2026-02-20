@@ -1,0 +1,48 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Storage View - Cold Storage Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Available Storage Units</h2>
+    
+    <div class="row">
+        {% for unit in storage_units %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if unit.image %}
+                        <img src="{{ unit.image.url }}" class="card-img-top" alt="{{ unit.storage_name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ unit.storage_name }}</h5>
+                        <p class="card-text">
+                            <strong>ID:</strong> {{ unit.storage_id }}<br>
+                            <strong>Location:</strong> {{ unit.location }}<br>
+                            <strong>Capacity:</strong> {{ unit.capacity|floatformat:0 }} kg<br>
+                            <strong>Available Capacity:</strong> {{ unit.get_available_capacity|floatformat:0 }} kg<br>
+                            <strong>Temperature:</strong> {{ unit.temperature }}°C<br>
+                            <strong>Price:</strong> ₹{{ unit.price_per_day }}/day
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge {% if unit.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if unit.is_available %}Available{% else %}Fully Booked{% endif %}
+                            </span>
+                            {% if unit.is_available %}
+                                <a href="{% url 'book_storage' %}?unit={{ unit.id }}" class="btn btn-primary">Book Now</a>
+                            {% else %}
+                                <button class="btn btn-secondary" disabled>Not Available</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No storage units available at the moment.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

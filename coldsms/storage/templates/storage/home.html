@@ -1,0 +1,227 @@
+{% extends 'storage/base.html' %}
+
+{% block title %}Home - Cold Storage Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-md-8 offset-md-2 text-center">
+            <h1 class="display-4 mb-4">Welcome to Cold Storage Management System</h1>
+            <p class="lead mb-5">Efficient and reliable cold storage solutions for your business needs.</p>
+            
+            {% if not user.is_authenticated %}
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="{% url 'user_login' %}" class="btn btn-primary btn-lg px-4 gap-3">Login</a>
+                    <a href="{% url 'user_register' %}" class="btn btn-outline-secondary btn-lg px-4">Register</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Our Cold Storage Services</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-snowflake fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Temperature Controlled Storage</h5>
+                    <p class="card-text">Maintain optimal temperature conditions for perishable goods with our advanced cooling systems ranging from -25°C to +15°C.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-boxes fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Flexible Storage Options</h5>
+                    <p class="card-text">Choose from various storage unit sizes and capacities to meet your specific requirements, from small batches to large volumes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">24/7 Access & Monitoring</h5>
+                    <p class="card-text">Round-the-clock facility access with real-time temperature monitoring and security surveillance for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Why Choose Our Cold Storage?</h2>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-shield-alt text-success me-2"></i>Advanced Security</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ 24/7 CCTV surveillance</li>
+                        <li>✓ Access control systems</li>
+                        <li>✓ Fire detection and suppression</li>
+                        <li>✓ Backup power systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-thermometer-half text-info me-2"></i>Temperature Management</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ Precise temperature control</li>
+                        <li>✓ Real-time monitoring</li>
+                        <li>✓ Automated alerts</li>
+                        <li>✓ Energy-efficient systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-truck text-warning me-2"></i>Logistics Support</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ Loading and unloading facilities</li>
+                        <li>✓ Forklift services</li>
+                        <li>✓ Transportation coordination</li>
+                        <li>✓ Inventory management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-chart-line text-primary me-2"></i>Business Solutions</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ Flexible rental periods</li>
+                        <li>✓ Competitive pricing</li>
+                        <li>✓ Online booking system</li>
+                        <li>✓ Detailed reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Industries Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Industries We Serve</h2>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-apple-alt fa-2x text-success mb-2"></i>
+                    <h6 class="card-title">Food & Beverage</h6>
+                    <p class="card-text small">Fresh produce, dairy, meat, and processed foods</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-pills fa-2x text-primary mb-2"></i>
+                    <h6 class="card-title">Pharmaceuticals</h6>
+                    <p class="card-text small">Vaccines, medicines, and medical supplies</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-seedling fa-2x text-success mb-2"></i>
+                    <h6 class="card-title">Agriculture</h6>
+                    <p class="card-text small">Seeds, fertilizers, and agricultural products</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-industry fa-2x text-warning mb-2"></i>
+                    <h6 class="card-title">Manufacturing</h6>
+                    <p class="card-text small">Raw materials and finished products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Our Numbers</h2>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <h3 class="card-title">5+</h3>
+                    <p class="card-text">Storage Units</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h3 class="card-title">1000+</h3>
+                    <p class="card-text">Happy Clients</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-white text-center">
+                <div class="card-body">
+                    <h3 class="card-title">24/7</h3>
+                    <p class="card-text">Support Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <h3 class="card-title">4+</h3>
+                    <p class="card-text">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Contact Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center">
+                    <h3>Ready to Get Started?</h3>
+                    <p class="lead">Contact us today to discuss your cold storage requirements</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <i class="fas fa-phone fa-2x text-primary mb-2"></i>
+                            <h5>Call Us</h5>
+                            <p>+91 98765 43210</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-envelope fa-2x text-success mb-2"></i>
+                            <h5>Email Us</h5>
+                            <p>info@coldstorage.com</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-map-marker-alt fa-2x text-warning mb-2"></i>
+                            <h5>Visit Us</h5>
+                            <p>123 Storage Lane, Industrial Area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
